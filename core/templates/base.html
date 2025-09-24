@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShopNest</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+</head>
+<body class="bg-light">
+    
+
+    <nav class="navbar navbar-expand-lg navbar-dark main-nav">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'home' %}">
+          <img src="{% static 'img/shopnest-logo.svg' %}" alt="ShopNest" width="28" height="28">
+          <span>ShopNest</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="{% url 'product_list' %}" class="nav-link">Products</a></li>
+            <li class="nav-item"><a href="{% url 'about' %}" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+          </ul>
+          <form class="d-flex" role="search" action="{% url 'product_list' %}" method="get">
+            <input class="form-control me-2" type="search" placeholder="Search for products" aria-label="Search" name="q">
+            <button class="btn btn-light" type="submit">Search</button>
+          </form>
+          {% if not request.user.is_authenticated %}
+          <ul class="navbar-nav ms-3 mb-2 mb-lg-0">
+            <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+            <li class="nav-item"><a href="{% url 'register' %}" class="nav-link">Register</a></li>
+          </ul>
+          {% endif %}
+          {% if request.user.is_authenticated %}
+          <ul class="navbar-nav ms-3 mb-2 mb-lg-0">
+            <li class="nav-item"><a href="{% url 'cart_detail' %}" class="nav-link position-relative">Cart{% if cart_count %}<span class="badge bg-danger ms-1">{{ cart_count }}</span>{% endif %}</a></li>
+            <li class="nav-item"><a href="{% url 'order_history' %}" class="nav-link">Orders</a></li>
+            <li class="nav-item"><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer mt-5">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <img src="{% static 'img/shopnest-logo.svg' %}" alt="ShopNest" width="28" height="28">
+              <span class="text-white fw-semibold">ShopNest</span>
+            </div>
+            <p class="text-white-50 small">Your trusted destination for electronics, accessories, and daily essentials at great prices.</p>
+            <div class="d-flex gap-3 mt-2">
+              <a class="footer-icon" href="#" aria-label="Facebook" title="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff99" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898v-2.89h2.54V9.845c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.463h-1.26c-1.243 0-1.63.772-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12z"/></svg>
+              </a>
+              <a class="footer-icon" href="#" aria-label="Twitter" title="Twitter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff99" xmlns="http://www.w3.org/2000/svg"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.23 4.23 0 0 0 1.86-2.34 8.44 8.44 0 0 1-2.68 1.02 4.22 4.22 0 0 0-7.19 3.85A11.98 11.98 0 0 1 3.15 4.9a4.21 4.21 0 0 0 1.31 5.63 4.2 4.2 0 0 1-1.91-.53v.05a4.22 4.22 0 0 0 3.39 4.14 4.24 4.24 0 0 1-1.9.07 4.22 4.22 0 0 0 3.94 2.93A8.47 8.47 0 0 1 2 19.54a11.95 11.95 0 0 0 6.48 1.9c7.78 0 12.04-6.45 12.04-12.04 0-.18-.01-.36-.02-.54A8.6 8.6 0 0 0 22.46 6z"/></svg>
+              </a>
+              <a class="footer-icon" href="#" aria-label="Instagram" title="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff99" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.51 5.51 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zm5.75-2.5a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 17.75 7z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white">Customer Care</h6>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{% url 'order_history' %}">My Orders</a></li>
+              <li><a href="{% url 'cart_detail' %}">My Cart</a></li>
+              <li><a href="#">Returns</a></li>
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-2">
+            <h6 class="text-white">Company</h6>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{% url 'about' %}">About</a></li>
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Terms</a></li>
+              <li><a href="#">Privacy</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4">
+            <h6 class="text-white">Stay Updated</h6>
+            <p class="text-white-50 small">Subscribe for exclusive deals and new arrivals.</p>
+            <form class="d-flex gap-2" onsubmit="return false;">
+              <input type="email" class="form-control" placeholder="Enter your email" required>
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </form>
+            <div class="text-white-50 small mt-3">We accept</div>
+            <div class="d-flex align-items-center gap-2 mt-1">
+              <span class="pay-badge">VISA</span>
+              <span class="pay-badge">Mastercard</span>
+              <span class="pay-badge">UPI</span>
+              <span class="pay-badge">RuPay</span>
+            </div>
+          </div>
+        </div>
+        <hr class="footer-hr mt-4 mb-3">
+        <div class="d-flex justify-content-between align-items-center text-white-50 small">
+          <div>© {{ now|default:None|date:'Y' }} ShopNest</div>
+          <div><a class="link-light text-decoration-none" href="#">India</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

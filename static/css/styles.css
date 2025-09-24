@@ -1,0 +1,75 @@
+:root{
+  --brand-primary:#2874f0; /* Flipkart-like blue */
+  --brand-accent:#fb641b;  /* Accent orange */
+  --brand-dark:#172337;
+}
+
+body{
+  background-color:#f1f3f6;
+}
+
+.topbar{
+  background-color:var(--brand-dark);
+}
+.topbar a, .topbar a:link, .topbar a:visited{
+  color:#fff !important;
+}
+
+.main-nav{
+  background-color:var(--brand-primary);
+}
+
+.main-nav .navbar-brand,
+.main-nav .nav-link{
+  color:#fff;
+}
+.main-nav .navbar-brand:visited,
+.main-nav .nav-link:visited{
+  color:#fff;
+}
+.main-nav .nav-link:hover{
+  color:#e3f2ff;
+}
+
+.btn-primary{
+  background-color:var(--brand-accent);
+  border-color:var(--brand-accent);
+}
+.btn-primary:hover{
+  filter:brightness(0.95);
+}
+
+.site-footer{
+  background-color:var(--brand-dark);
+}
+.site-footer .footer-links a{
+  color:#ffffffcc;
+  text-decoration:none;
+}
+.site-footer .footer-links a:hover{
+  color:#fff;
+  text-decoration:underline;
+}
+.site-footer .footer-icon:hover svg{fill:#fff;}
+.site-footer .pay-badge{
+  background:#ffffff22;
+  color:#ffffffcc;
+  border:1px solid #ffffff44;
+  padding:2px 6px;
+  border-radius:4px;
+  font-size:12px;
+}
+.site-footer .footer-hr{
+  border-color:#ffffff33;
+}
+
+/* Horizontal scrollers */
+.h-scroll{
+  display:flex;
+  gap:12px;
+  overflow:auto;
+  scroll-snap-type:x proximity;
+  padding-bottom:8px;
+}
+.h-scroll > *{scroll-snap-align:center;}
+
