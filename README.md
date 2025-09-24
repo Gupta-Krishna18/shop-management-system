@@ -1,0 +1,1 @@
+A full-stack Shop Management System built with Django, designed to handle both user and admin operations efficiently. This project provides features such as product management, order processing, cart handling, and billing.
